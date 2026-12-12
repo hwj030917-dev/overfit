@@ -4,6 +4,8 @@
 
 ▶ **Play now: https://hwj030917-dev.github.io/overfit/** — free, no install, no account, desktop or phone.
 
+▶ **Demo video (3:15): [`docs/OVERFIT-demo.mp4`](docs/OVERFIT-demo.mp4)** · **Deck: [`docs/OVERFIT-deck.pdf`](docs/OVERFIT-deck.pdf)**
+
 Built for the **Ultimate AI Game Hackathon** (Starfield Labs, 2026).
 
 ---
@@ -117,6 +119,13 @@ Run the automated playtest (needs Python + Playwright):
 python3 tools/playtest.py      # boots the game, plays it, screenshots, reports console errors
 python3 tools/botsim.py 30     # still vs steady vs jitter bot benchmark
 python3 tools/perf.py          # frame budget under a forced late-game load
+```
+
+The demo video and the deck are generated from the same sources:
+
+```bash
+python3 tools/make_video.py --part A1   # also A2 / B1 / B2, then --assemble
+python3 tools/make_pdf.py               # docs/deck.html -> docs/OVERFIT-deck.pdf
 ```
 
 ## How AI was used

@@ -23,16 +23,24 @@ The hackathon's main rule is that the README lists which tools and models were u
 
 **17:55–18:00 · Playtest #1 — the game was silent.** The AI's own automated run scored **0 points in 12 seconds**: the first drone was spawning with `undefined` coordinates (a refactor left the spawn helper called with no arguments), so every distance was `NaN`, so the auto-cannon never found a target. Caught only because the playtest asserted on score and enemy HP rather than "does the page load". Fixed, plus a defensive `Number.isFinite` reset in the enemy loop.
 
-**18:00–18:10 · Playtest #2 — nobody could be hit.** A `still` bot with a 100 % lock was surviving 28 seconds untouched. Two causes: drones were being killed before their first shot fired (spawn-to-shot delay longer than their lifetime under the auto-cannon), and the aim was leading by the ghost's 0.35 s *plus* the bolt's flight time — double-counted, so every shot sailed past a predictable player. Fixed the lead maths (`ghost + v·(flight − horizon)`) and shortened the first shot. Now: the stationary bot dies at 6.6 s; the straight-line bot eats a 97 % peak lock; the jitter bot stays under 40 %.
+**18:00–18:10 · Playtest #2 — nobody could be hit.** A `still` bot with a 100 % lock was surviving 28 seconds untouched. Two causes: drones were being killed before their first shot fired (spawn-to-shot delay longer than their lifetime under the auto-cannon), and the aim was leading by the ghost's 0.35 s *plus* the bolt's flight time — double-counted, so every shot sailed past a predictable player. Fixed the lead maths (`ghost + v·(flight − horizon)`) and shortened the first shot. Now: the stationary bot dies inside eight seconds, the straight-line bot runs a mean lock near 63 % with peaks at 90 %, and the noise bot stays around 45 %.
 
 **18:10–18:20 · Visual pass from screenshots.** The AI took screenshots at 1440×900, read them back, and fixed what they showed: entities too small on a large monitor (introduced fixed world units with a responsive scale), a HUD that overlapped the enemy layer (added a panel behind the live model view), a player ship that read as an eye (redrew the hull and thinned the cooldown ring), and a serif title on machines without a mono font (font stack extended).
 
 **18:20–18:30 · Performance.** Profiled the frame: `update()` 0.26 ms, `draw()` 0.43 ms at 15 enemies. The wins were baking glows into per-colour sprites instead of building a radial gradient per entity per frame, memoising polygon vertex rings, and painting the background once per resize. Headless software rendering went from 27 to 48 fps for the same scene.
 
+## The video and the deck
+
+Both are products of the same AI, from the same sources, after the game was finished:
+
+- **`docs/OVERFIT-demo.mp4` (3:15)** — recorded with `tools/make_video.py`, which drives the real build in headless Chromium on a *virtual clock*: every video frame advances the simulation by exactly 1/24 s and is captured, then piped straight into ffmpeg. That makes the footage deterministic and smooth even though software rendering only manages ~7 fps. The bot choreography (still / steady / noise), the jink sequence, the forced death that opens the training report, and the slide inserts are all scripted in that file. Captions are hand-written copy, not generated speech; the music bed is synthesised with numpy (pad, arpeggio, bass, drums) because no music model was used anywhere in this project.
+- **`docs/OVERFIT-deck.pdf` (10 slides)** — hand-written HTML/CSS (`docs/deck.html`) printed to PDF by `tools/make_pdf.py`; the same slides are the inserts in the video, so the numbers on screen always match the deck.
+- Every number on screen (locks, timings, frame budget, parameter count) comes from `tools/botsim.py` / `tools/perf.py` or from the code itself.
+
 ## What the AI decided alone vs. what was left to the author
 
 - Decided alone: the concept, the mechanics, the art direction, every line of code, the balance numbers, the copy, the file structure.
-- Left to the author: whether to register a Starfield Labs account and accept the event rules, the team name, and the final submission (video, deck, form).
+- Left to the author: whether to register a Starfield Labs account and accept the event rules, the team name, and the final submission (video upload destination, form).
 
 ## Reproducing the evidence
 

@@ -3,3 +3,7 @@ tools/shots/
 .syslib/
 *.log
 .DS_Store
+
+# Build artefacts for the video/deck
+tools/build/
+tools/deck/

@@ -29,7 +29,10 @@ See [`AI-USAGE.md`](AI-USAGE.md). Summary: an LLM coding agent (Pickle) wrote th
 ## Links
 - Playable build: https://hwj030917-dev.github.io/overfit/
 - Repository: https://github.com/hwj030917-dev/overfit
-- Video (up to 5 min): _to record_ — suggested beats below
+- Demo video (3:15, MP4, 1280×720): [`OVERFIT-demo.mp4`](OVERFIT-demo.mp4) — in the repo at `docs/OVERFIT-demo.mp4`
+- Deck (10 slides, PDF): [`OVERFIT-deck.pdf`](OVERFIT-deck.pdf)
+
+> The submission form wants a *link* for the video. The file is ready in the repo; hosting it (YouTube unlisted, or a Drive link) is the author's call.
 
 ## Suggested 3–4 minute video beats
 1. **0:00–0:15** — cold open on gameplay, no talking. The ghost ring drifts ahead of the player and a bolt lands exactly on it.
@@ -57,6 +60,11 @@ See [`AI-USAGE.md`](AI-USAGE.md). Summary: an LLM coding agent (Pickle) wrote th
 - [x] README lists every tool and model and what it did
 - [x] No third-party game assets, characters, art, maps or music
 - [x] No API keys or credentials in the repository
-- [ ] 5-minute video uploaded
-- [ ] PDF deck uploaded
+- [x] 5-minute video (3:15) recorded
+- [x] PDF deck (10 slides) rendered
+- [ ] Video uploaded somewhere linkable (YouTube unlisted / Drive)
 - [ ] Submitted from the team page before 2027-02-01 07:59 KST
+
+## What is already true on the live site
+- `https://hwj030917-dev.github.io/overfit/` returns 200, the title is `OVERFIT — the swarm learns your moves`, the game boots on Enter and the model trains (checked in headless Chromium 2026-12-12: 0 console errors, 0 page errors, 10 requests, lock 63.7 % after 6 s).
+- The site is served from `main` / root by GitHub Pages, HTTPS enforced.
