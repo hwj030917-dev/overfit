@@ -142,7 +142,7 @@ No APIs are called at runtime and no keys exist in this repository.
 
 ## Originality and rights
 
-Everything here was written for this hackathon: no GTA assets (or assets from any other game), no stock art, no sample packs, no template. "Inspired by" is the ambition, not the content. All sound is synthesised from oscillators and noise buffers; all visuals are drawn with Canvas 2D paths.
+Everything here was written for this hackathon, inside the build window: no GTA assets (or assets from any other game), no stock art, no sample packs, no template. **Nothing was reused from earlier work** — no engine, library, model, boilerplate or personal tool of mine predates this build; the only third-party pieces are the browser APIs (Canvas 2D, Web Audio) and Playwright/Chromium, used for testing. "Inspired by" is the ambition, not the content. All sound is synthesised from oscillators and noise buffers; all visuals are drawn with Canvas 2D paths.
 
 ## Licence
 
