@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>OVERFIT — the swarm learns your moves</title>
+<meta name="description" content="OVERFIT is a browser arcade game where the enemy runs a live neural network trained on your movement. Break the prediction or get deleted." />
+<meta name="theme-color" content="#05070e" />
+<meta property="og:title" content="OVERFIT — the swarm learns your moves" />
+<meta property="og:description" content="A live neural network watches you play and aims where it thinks you will be. Be unpredictable." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305070e'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%235ef2ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23ff3d81'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Game canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud is-hidden" aria-hidden="true">
+    <div class="hud-top">
+      <div class="block score-block">
+        <div class="label">SCORE</div>
+        <div class="row"><span id="score" class="value">0</span><span id="multi" class="mult">×1</span></div>
+      </div>
+      <div class="block wave-block">
+        <div class="label">SWARM WAVE</div>
+        <div id="wave" class="value">01</div>
+      </div>
+      <div class="block lock-block">
+        <div class="label">PREDICTION LOCK</div>
+        <div class="meter"><div id="meterfill" class="meter-fill"></div><div class="meter-ticks"></div></div>
+        <div id="conf" class="conf">0%</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hearts" id="hearts"></div>
+      <div class="jink">
+        <div class="label">JINK <span class="key">SPACE</span></div>
+        <div class="bar"><div id="dashfill" class="bar-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="netviz-wrap">
+      <div class="label dim">LIVE MODEL <span id="netmeta">12‑20‑2</span></div>
+      <canvas id="netviz" width="440" height="200"></canvas>
+    </div>
+
+    <div id="tips" class="tips"></div>
+    <div id="banner" class="banner"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <!-- Title -->
+  <div id="title" class="overlay">
+    <div class="frame">
+      <div class="kicker">ULTIMATE AI GAME HACKATHON · STARFIELD LABS</div>
+      <h1 class="logo" data-text="OVERFIT">OVERFIT</h1>
+      <p class="tagline">The swarm runs a neural network trained on <b>you</b> — live, as you play.<br />
+        It aims where it thinks you'll be. <b>Make it wrong.</b></p>
+      <div class="keys">
+        <span><kbd>WASD</kbd><kbd>↑↓←→</kbd> move</span>
+        <span><kbd>SPACE</kbd> jink</span>
+        <span><kbd>P</kbd> pause</span>
+        <span><kbd>M</kbd> sound</span>
+      </div>
+      <button id="startbtn" class="cta">PRESS ANY KEY TO BOOT</button>
+      <div class="best-line">BEST <span id="bestscore">0</span></div>
+      <button id="infobtn" class="linkbtn">HOW THE AI WORKS →</button>
+      <div class="footnote">AI runs locally in your browser · nothing is uploaded · free to play</div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="overlay is-hidden">
+    <div class="frame small">
+      <div class="kicker">SYSTEM HALTED</div>
+      <h2>PAUSED</h2>
+      <p class="tagline">The model keeps its weights. Your patterns are still in there.</p>
+      <button id="resumebtn" class="cta">RESUME <kbd>P</kbd></button>
+    </div>
+  </div>
+
+  <!-- Training report -->
+  <div id="report" class="overlay is-hidden">
+    <div class="frame">
+      <div class="kicker">RUN TERMINATED · TRAINING REPORT</div>
+      <h2 id="report-title">DELETED</h2>
+      <div class="report-grid">
+        <div class="stat"><div class="label">SCORE</div><div id="r-score" class="big">0</div></div>
+        <div class="stat"><div class="label">SURVIVED</div><div id="r-time" class="big">0:00</div></div>
+        <div class="stat"><div class="label">WAVE</div><div id="r-wave" class="big">1</div></div>
+        <div class="stat"><div class="label">FINAL LOCK</div><div id="r-lock" class="big">—</div></div>
+      </div>
+      <div class="tell">
+        <div class="label">WHAT IT LEARNED ABOUT YOU</div>
+        <ul id="r-tells"><li>—</li></ul>
+      </div>
+      <div class="report-actions">
+        <button id="retrybtn" class="cta">RUN AGAIN <kbd>R</kbd></button>
+        <button id="menubtn" class="ghost">MENU</button>
+      </div>
+      <div id="r-best" class="best-line"></div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div id="info" class="overlay is-hidden">
+    <div class="frame info-frame">
+      <div class="kicker">UNDER THE HOOD</div>
+      <h2 class="info-h">A NEURAL NET, IN THE ARENA</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">THE MODEL</div>
+          <p><b>12 → 20 → 2</b>, about 300 parameters, plus a linear shortcut. No pretraining, no download: it starts as a naive “velocity stays the same” guess and learns the rest while you play.</p>
+        </div>
+        <div class="info-item">
+          <div class="label">HOW IT LEARNS</div>
+          <p>Every frame it scores the features you had <b>0.35 s ago</b> against the velocity you actually have now, then takes <b>one gradient step</b> (SGD + momentum). A two‑minute run is tens of thousands of steps on you alone.</p>
+        </div>
+        <div class="info-item">
+          <div class="label">THE GHOST</div>
+          <p>The magenta ring is its prediction. Observers aim there, and add the extra <b>travel time</b> of their bolt — which is why a straight line loses and a turn survives.</p>
+        </div>
+        <div class="info-item">
+          <div class="label">THE JINK</div>
+          <p>A dash that also pushes <b>Gaussian noise into every weight</b> — an adversarial perturbation, aimed from the inside. The lock collapses for a moment.</p>
+        </div>
+      </div>
+      <p class="info-foot">Everything runs in your browser. No server, no API key, no upload — your movement never leaves the tab.</p>
+      <button id="infoclose" class="cta">BACK TO THE ARENA</button>
+    </div>
+  </div>
+
+  <div id="rotate" class="rotate">Turn your phone sideways for the full arena.</div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

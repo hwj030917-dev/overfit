@@ -1,0 +1,5 @@
+# Playtest artefacts and local scratch
+tools/shots/
+.syslib/
+*.log
+.DS_Store
