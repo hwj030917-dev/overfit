@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OVERFIT — pitch deck</title>
+<style>
+  :root{
+    --bg:#05070e; --bg2:#0a0f1c; --ink:#e6f7ff; --dim:#7d93a8;
+    --cyan:#5ef2ff; --pink:#ff3d81; --lime:#b8ff5e; --amber:#ffc45e;
+    --line:rgba(94,242,255,.18);
+    --mono:"Liberation Mono","DejaVu Sans Mono",ui-monospace,monospace;
+    --sans:"Liberation Sans","DejaVu Sans",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  @page{size:1280px 720px;margin:0}
+  .slide{
+    position:relative;width:1280px;height:720px;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 78% 8%, rgba(94,242,255,.10), transparent 60%),
+      radial-gradient(760px 520px at 12% 96%, rgba(255,61,129,.12), transparent 62%),
+      linear-gradient(160deg,#070b14 0%, #05070e 55%, #070912 100%);
+    page-break-after:always;break-after:page;
+    padding:64px 76px 58px;
+  }
+  .slide::after{ /* grid */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(94,242,255,.045) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(94,242,255,.045) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(120% 120% at 50% 40%,#000 40%,transparent 100%);
+  }
+  .slide > *{position:relative;z-index:1}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--cyan);opacity:.75;text-transform:uppercase}
+  h1{font-size:104px;letter-spacing:.02em;line-height:.92;font-weight:800}
+  h2{font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:19px;font-weight:700;letter-spacing:.02em}
+  p{font-size:19px;line-height:1.5;color:#c8dced}
+  .dim{color:var(--dim)}
+  .mono{font-family:var(--mono)}
+  .pink{color:var(--pink)} .cyan{color:var(--cyan)} .lime{color:var(--lime)} .amber{color:var(--amber)}
+  .row{display:flex;gap:36px}
+  .col{flex:1}
+  .foot{position:absolute;left:76px;right:76px;bottom:24px;display:flex;justify-content:space-between;
+        font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#4d6377;text-transform:uppercase}
+  .rule{height:1px;background:var(--line);margin:26px 0}
+  .glow{text-shadow:0 0 18px rgba(94,242,255,.45),0 0 46px rgba(94,242,255,.18)}
+  .glowp{text-shadow:0 0 18px rgba(255,61,129,.55),0 0 46px rgba(255,61,129,.25)}
+  ul{list-style:none}
+  li{font-size:19px;line-height:1.5;color:#c8dced;padding-left:22px;position:relative;margin-bottom:10px}
+  li::before{content:"▸";position:absolute;left:0;color:var(--pink);font-size:15px;top:3px}
+  .card{border:1px solid var(--line);background:rgba(8,14,26,.55);padding:22px 24px}
+  .card .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim);margin-bottom:8px}
+  .card .val{font-family:var(--mono);font-size:30px;color:var(--ink)}
+  .bignum{font-family:var(--mono);font-size:58px;font-weight:700;line-height:1}
+  table{border-collapse:collapse;width:100%;font-size:17px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(94,242,255,.12)}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:400}
+  td.m,th.m{font-family:var(--mono)}
+  .shot{border:1px solid rgba(94,242,255,.22);display:block;width:100%}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+       padding:6px 10px;border:1px solid var(--line);color:var(--cyan);text-transform:uppercase}
+  .net{display:flex;align-items:center;gap:26px;font-family:var(--mono)}
+  .layer{display:flex;flex-direction:column;gap:7px;align-items:center}
+  .node{width:15px;height:15px;border-radius:50%;background:var(--cyan);opacity:.85;box-shadow:0 0 10px rgba(94,242,255,.6)}
+  .node.p{background:var(--pink);box-shadow:0 0 10px rgba(255,61,129,.7)}
+  .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+  .center{display:flex;flex-direction:column;justify-content:center;height:100%}
+  section.slide.center{height:720px}
+  .q{font-size:26px;line-height:1.35;color:#dfeefc}
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;height:100%}
+  .num{font-family:var(--mono);color:var(--pink)}
+</style>
+</head>
+<body>
+
+<!-- 1 ─────────────────────────────────────────────── title -->
+<section class="slide center">
+  <div class="kick">Ultimate AI Game Hackathon · Starfield Labs · 2026</div>
+  <h1 class="glow" style="margin:22px 0 18px;font-size:132px">OVERFIT</h1>
+  <p style="font-size:30px;color:#dfeefc;max-width:980px">The swarm runs a neural network trained on <b class="cyan">you</b> — live, while you play.<br>
+    It aims where it thinks you'll be. <b class="pink">Make it wrong.</b></p>
+  <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap">
+    <span class="tag">Browser · free · no install</span>
+    <span class="tag">12→20→2 MLP, online SGD</span>
+    <span class="tag">single player · solo build</span>
+  </div>
+  <div class="foot"><span>hwj030917-dev.github.io/overfit</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── problem -->
+<section class="slide">
+  <div class="kick">01 · The problem</div>
+  <h2 style="margin-top:18px">Enemy AI in most games is a <span class="pink">pattern</span>,<br>not an opponent.</h2>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col">
+      <ul>
+        <li>Enemies lead their shots with a <b>fixed formula</b> you learn in thirty seconds.</li>
+        <li>Difficulty is a number: more HP, faster bullets, more spawns.</li>
+        <li>After one run you know the trick, and the game stops watching you back.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="lbl">THE QUESTION</div>
+        <p class="q">What if the enemy's aim came from a model that is <b class="cyan">actually learning you</b> — right now, in your browser, from this run?</p>
+      </div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="dim">And what if you could <b>see</b> the model, so losing to it teaches you something about yourself?</p>
+  <div class="foot"><span>OVERFIT</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── the idea / ghost -->
+<section class="slide">
+  <div class="kick">02 · The idea</div>
+  <h2 style="margin-top:18px">Put the model <span class="cyan">where the player can see it</span>.</h2>
+  <div class="split" style="margin-top:20px;height:auto">
+    <div>
+      <p style="margin-bottom:18px">Every enemy aims at one thing: a magenta ring called <b class="pink">the ghost</b>.</p>
+      <ul>
+        <li>The ghost is the network's prediction of where you will be <b class="mono">0.35 s</b> from now.</li>
+        <li>Observers don't shoot at you — they shoot at the ghost, plus the flight time of their bolt.</li>
+        <li>The top-right meter is the model's <b>real error</b>, not a scripted number.</li>
+        <li>Your gun fires itself. The only skill is being <b class="cyan">unreadable</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <img class="shot" src="screen-arena.png" alt="Arena" />
+      <p class="mono dim" style="font-size:12px;margin-top:10px">the ghost ring, the swarm, and the live model panel (bottom left)</p>
+    </div>
+  </div>
+  <div class="foot"><span>OVERFIT</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── the model -->
+<section class="slide">
+  <div class="kick">03 · The model</div>
+  <h2 style="margin-top:14px"><span class="mono cyan">12 → 20 → 2</span>, trained one step per frame.</h2>
+  <div class="split" style="margin-top:10px;height:auto">
+    <div class="net" style="justify-content:flex-start;padding:12px 0">
+      <div class="layer">
+        <span class="lbl" style="margin-bottom:6px">in</span>
+        <div class="node"></div><div class="node"></div><div class="node"></div>
+        <div class="node"></div><div class="node"></div><div class="node"></div>
+        <div class="node" style="opacity:.35"></div>
+      </div>
+      <div class="lbl">→</div>
+      <div class="layer">
+        <span class="lbl" style="margin-bottom:6px">hidden · tanh</span>
+        <div class="node" style="background:var(--cyan);opacity:.5"></div>
+        <div class="node" style="background:var(--cyan);opacity:.6"></div>
+        <div class="node" style="background:var(--cyan);opacity:.7"></div>
+        <div class="node" style="background:var(--cyan);opacity:.55"></div>
+        <div class="node" style="background:var(--cyan);opacity:.8"></div>
+        <div class="node" style="background:var(--cyan);opacity:.45"></div>
+        <div class="node" style="background:var(--cyan);opacity:.65"></div>
+      </div>
+      <div class="lbl">→</div>
+      <div class="layer">
+        <span class="lbl" style="margin-bottom:6px">vx, vy</span>
+        <div class="node p"></div><div class="node p"></div>
+      </div>
+    </div>
+    <div>
+      <ul>
+        <li><b class="mono">304 parameters</b> + a trainable linear skip path, initialised as "velocity stays the same".</li>
+        <li><b>Inputs</b>: normalised velocity, acceleration, arena position, wall proximity, time since last jink, heading, bias.</li>
+        <li><b>Target</b>: your velocity 0.35 s <i>after</i> the features were frozen — nothing peeks at the future.</li>
+        <li><b>Learning</b>: one SGD step with momentum per frame, LR decayed <span class="mono">0.03 → 0.005</span>.</li>
+        <li><b>Zero</b> pretraining, downloads or network calls. The weights start naive and are yours by the end of the run.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <div class="card col"><div class="lbl">PARAMETERS</div><div class="val">304</div></div>
+    <div class="card col"><div class="lbl">HORIZON</div><div class="val">0.35 s</div></div>
+    <div class="card col"><div class="lbl">UPDATE</div><div class="val">1 / frame</div></div>
+    <div class="card col"><div class="lbl">UPDATES / 2-MIN RUN</div><div class="val">~4,800</div></div>
+  </div>
+  <div class="foot"><span>OVERFIT</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── loop -->
+<section class="slide">
+  <div class="kick">04 · The loop</div>
+  <h2 style="margin-top:18px">Predictability kills. <span class="pink">Jink</span> is adversarial noise.</h2>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col">
+      <h3 class="cyan" style="margin-bottom:12px">THE RULE</h3>
+      <ul>
+        <li>Hold a direction → the model pins you → lock climbs past 75% → reinforcements arrive.</li>
+        <li>Change your pattern → the ghost misses by a body length → your multiplier survives.</li>
+        <li>Three enemy types force movement: <b>Observers</b> orbit and snipe the ghost, <b>Hounds</b> kamikaze, <b>Nodes</b> split.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="pink" style="margin-bottom:12px">THE COUNTER</h3>
+      <ul>
+        <li><b>JINK</b> = a dash that also injects Gaussian noise (σ ≈ 0.16 / 0.10) into <b>every weight</b> and the skip path.</li>
+        <li>Confidence × 0.45, 0.75 s of degraded lock: an adversarial perturbation aimed from the inside.</li>
+        <li>You spend your escape to poison the thing that is learning you.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p>Every run ends with a <b class="cyan">training report</b>: which way you turn, which corner you retreat to, how still you stand when you're scared, and what the model peaked at before you died.</p>
+  <div class="foot"><span>OVERFIT</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── evidence -->
+<section class="slide">
+  <div class="kick">05 · Evidence</div>
+  <h2 style="margin-top:18px">Same build, three scripted players, 28 seconds each.</h2>
+  <p class="dim" style="margin-top:10px;font-size:16px">Headless Chromium, identical tuning, bot driven through the game's own input layer (<span class="mono">tools/botsim.py</span>).</p>
+  <table style="margin-top:22px">
+    <tr><th>Bot</th><th>Behaviour</th><th class="m">Mean lock</th><th class="m">Peak lock</th><th class="m">Damage</th><th class="m">Outcome</th></tr>
+    <tr><td class="m">still</td><td>never moves</td><td class="m pink">99.7 %</td><td class="m">100 %</td><td class="m">lethal</td><td class="m">died inside 8 s</td></tr>
+    <tr><td class="m">steady</td><td>holds a heading, turns every 3 s</td><td class="m amber">62.8 %</td><td class="m">89.9 %</td><td class="m">0, pinned</td><td class="m">survived, read</td></tr>
+    <tr><td class="m">jitter</td><td>new direction ~4 × per second</td><td class="m lime">44.6 %</td><td class="m">64.7 %</td><td class="m">0</td><td class="m">clean run</td></tr>
+  </table>
+  <div class="rule"></div>
+  <p>The mechanic is real, and it is the <b>model's own error</b>: stand still and you are deleted in seconds; move like a human and it tracks you; move like noise and it can't.</p>
+  <p class="dim" style="font-size:13px;margin-top:10px">One 28 s run per bot; the bots pick directions at random, so the means move by a few points between runs.</p>
+  <div class="foot"><span>OVERFIT</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── look -->
+<section class="slide">
+  <div class="kick">06 · Look and feel</div>
+  <h2 style="margin-top:16px">A neon arena that explains itself.</h2>
+  <div class="row" style="margin-top:22px;align-items:flex-start">
+    <div class="col" style="flex:1.15">
+      <img class="shot" src="screen-title.png" alt="Title" />
+      <p class="mono dim" style="font-size:12px;margin-top:8px">title — one key to boot</p>
+    </div>
+    <div class="col" style="flex:1.15">
+      <img class="shot" src="screen-report.png" alt="Report" />
+      <p class="mono dim" style="font-size:12px;margin-top:8px">training report — what it learned about you</p>
+    </div>
+    <div class="col" style="flex:.85">
+      <img class="shot" src="screen-mobile.png" alt="Mobile" />
+      <p class="mono dim" style="font-size:12px;margin-top:8px">phone — thumb-stick + tap to jink</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="dim">Every pixel and every note is generated by code at runtime: Canvas 2D paths and shapes, Web Audio oscillators and noise buffers. <b>No art, music or sample assets in the repository.</b></p>
+  <div class="foot"><span>OVERFIT</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── architecture -->
+<section class="slide">
+  <div class="kick">07 · Architecture</div>
+  <h2 style="margin-top:16px">Nine modules, no framework, no build step, no server.</h2>
+  <div class="split" style="margin-top:16px;height:auto;grid-template-columns:1fr 1fr">
+    <div>
+      <table style="font-size:15px">
+        <tr><td class="m cyan">src/model.js</td><td>the MLP: forward, online SGD, confidence, poisoning</td></tr>
+        <tr><td class="m cyan">src/game.js</td><td>simulation, 3 enemy types, waves, scoring, training loop, report</td></tr>
+        <tr><td class="m cyan">src/main.js</td><td>boot, responsive world scaling, loop, screens</td></tr>
+        <tr><td class="m cyan">src/ui.js</td><td>HUD binding + live model visualisation</td></tr>
+        <tr><td class="m cyan">src/audio.js</td><td>procedural sequencer + ~15 synthesised SFX</td></tr>
+        <tr><td class="m cyan">src/fx.js · draw.js · input.js</td><td>particles, baked sprites, keyboard/mouse/thumb-stick</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="lbl">FRAME BUDGET · HEADLESS SOFTWARE RENDER, 15 ENEMIES + 400 PARTICLES</div>
+        <div style="display:flex;gap:34px;margin-top:6px">
+          <div><div class="bignum cyan">0.26<span style="font-size:20px"> ms</span></div><div class="lbl">update()</div></div>
+          <div><div class="bignum pink">0.43<span style="font-size:20px"> ms</span></div><div class="lbl">draw()</div></div>
+        </div>
+      </div>
+      <ul style="font-size:17px">
+        <li>Fixed world units (~1180×700) with a responsive camera scale, plus a portrait variant — identical feel on a laptop and a 27" monitor.</li>
+        <li>Frame-rate independent: clamped accumulator, <span class="mono">dt</span>-based physics, slow-motion instead of teleporting.</li>
+        <li>Background baked once per resize; glows baked into sprites; polygon rings memoised; zero allocations in hot loops.</li>
+        <li>Zero network requests at runtime — no fonts, images or CDNs. Loads in ~40 ms and works offline.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>OVERFIT</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── AI usage -->
+<section class="slide">
+  <div class="kick">08 · How AI was used</div>
+  <h2 style="margin-top:16px">AI wrote the game. AI also tested it, and the tests changed the game.</h2>
+  <table style="margin-top:22px">
+    <tr><th>Tool / model</th><th>What it did</th></tr>
+    <tr><td class="m">Pickle — LLM coding agent</td><td>Design, all HTML/CSS/JS, the MLP and its training loop, the synth engine, the tuning passes and the docs. Drove the headless browser, read the screenshots back, and fixed what they exposed.</td></tr>
+    <tr><td class="m">Playwright + Chromium</td><td>Not a generator: the harness that boots the build, plays it with synthetic input, captures screenshots, counts console errors and benchmarks <span class="mono">update()</span>/<span class="mono">draw()</span>.</td></tr>
+    <tr><td class="m">Canvas 2D · Web Audio API</td><td>Every sprite, note and sound effect is generated by code at runtime. No image, music or voice model — the repository has no asset files at all.</td></tr>
+  </table>
+  <div class="rule"></div>
+  <div class="row">
+    <div class="col"><h3 class="pink">WHAT THE LOOP CAUGHT</h3>
+      <p class="dim" style="font-size:16px">A sign error that made Observers flee instead of orbit; entity scale drifting across screen sizes; a death report that fired before the death animation. Each found from a screenshot or a benchmark, then fixed and re-tested.</p></div>
+    <div class="col"><h3 class="lime">RIGHTS</h3>
+      <p class="dim" style="font-size:16px">No assets, code, characters, maps or music from any other game (including GTA). No API keys in the repository. No runtime API calls.</p></div>
+  </div>
+  <div class="foot"><span>OVERFIT</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 ─────────────────────────────────────────────── close -->
+<section class="slide center">
+  <div class="kick">09 · What's next</div>
+  <h2 style="margin-top:16px;font-size:38px;max-width:1040px">Two models, one for each player — a swarm that learns the <span class="pink">pair</span>.</h2>
+  <div class="rule" style="width:100%"></div>
+  <div class="row">
+    <div class="col"><h3 class="cyan">ROADMAP</h3>
+      <ul style="font-size:17px">
+        <li>Daily leaderboard: the least predictable player of the day.</li>
+        <li>Save the weights to <span class="mono">localStorage</span> so the swarm remembers you between sessions.</li>
+        <li>Two-model duel mode, and a spectator view of both ghosts.</li>
+      </ul>
+    </div>
+    <div class="col"><h3 class="cyan">PLAY IT</h3>
+      <p style="font-size:22px" class="mono pink glowp">hwj030917-dev.github.io/overfit</p>
+      <p class="dim" style="font-size:16px;margin-top:10px">Free, in the browser, no account. WASD to move, SPACE to jink, I for the model.</p>
+      <p class="dim" style="font-size:16px;margin-top:14px">Repository: github.com/hwj030917-dev/overfit<br>Build: HTML5 Canvas + Web Audio, MIT licence.</p>
+    </div>
+  </div>
+  <div class="foot"><span>OVERFIT · 황원준 (Hwang Wonjun)</span><span>10 / 10</span></div>
+</section>
+
+</body>
+</html>

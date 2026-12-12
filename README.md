@@ -59,11 +59,11 @@ Three scripted bots, same build, 28 s each, in headless Chromium (`tools/botsim.
 
 | Bot | Behaviour | Mean lock | Peak lock | Damage taken |
 | --- | --- | --- | --- | --- |
-| `still` | never moves | **99.8 %** | 100 % | died at **6.6 s** |
-| `steady` | holds a heading, turns every 3 s | **66.8 %** | 97.3 % | 1 hit in 26 s |
-| `jitter` | new direction ~4×/s | **38.0 %** | 74.2 % | 0 |
+| `still` | never moves | **99.7 %** | 100 % | died in **under 8 s** |
+| `steady` | holds a heading, turns every 3 s | **62.8 %** | 89.9 % | 0, but pinned |
+| `jitter` | new direction ~4×/s | **44.6 %** | 64.7 % | 0 |
 
-The mechanic is real: stand still and you are deleted in seconds; move like a human and the model tracks you; move like noise and it can't.
+The mechanic is real: stand still and you are deleted in seconds; move like a human and the model tracks you; move like noise and it can't. These are one 28 s run per bot from `tools/botsim.py`; the bots pick directions at random, so the means move by a few points between runs — re-run the script for your own numbers.
 
 ## Screens
 

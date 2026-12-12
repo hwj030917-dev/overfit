@@ -1,0 +1,106 @@
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/game.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/input.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/audio.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/model.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/fx.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 17:58:49] "GET /src/draw.js HTTP/1.1" 200 -
+{
+ "steady": {
+  "samples": 28,
+  "final": {
+   "state": "playing",
+   "t": 28.6,
+   "wave": 2,
+   "score": 2610,
+   "hp": 3,
+   "lock": 82.6,
+   "peak": 91.5,
+   "enemies": 2,
+   "kills": 20,
+   "dodged": 3,
+   "damage": 0,
+   "samples": 1164,
+   "dashes": 17
+  },
+  "mean_lock": 62.8,
+  "max_lock": 89.9,
+  "min_lock": 29.2,
+  "report": null
+ },
+ "jitter": {
+  "samples": 28,
+  "final": {
+   "state": "playing",
+   "t": 28.6,
+   "wave": 2,
+   "score": 3570,
+   "hp": 3,
+   "lock": 46.9,
+   "peak": 78.6,
+   "enemies": 2,
+   "kills": 20,
+   "dodged": 0,
+   "damage": 0,
+   "samples": 1172,
+   "dashes": 15
+  },
+  "mean_lock": 44.6,
+  "max_lock": 64.7,
+  "min_lock": 13.6,
+  "report": null
+ },
+ "still": {
+  "samples": 7,
+  "final": {
+   "state": "playing",
+   "t": 7.6,
+   "wave": 1,
+   "score": 175,
+   "hp": 1,
+   "lock": 100,
+   "peak": 100,
+   "enemies": 2,
+   "kills": 4,
+   "dodged": 6,
+   "damage": 2,
+   "samples": 307,
+   "dashes": 0
+  },
+  "mean_lock": 99.7,
+  "max_lock": 100,
+  "min_lock": 97.9,
+  "report": "You barely turned this run. A straight line needs no model at all to predict — any direction, held, is a gift.\nYou spent 100% of the run almost stationary. A stopped target has no velocity to hide behind.\nYou keep returning to the top-left of the arena (100% of your time). Predictable positions are free information.\nIts lock peaked at 100% during wave 1. You dodged 7 shots and jinked 0 times.\nNext run: reverse one turn out of every three. Same dodge, opposite direction — its next gradient step has nothing to hold on to."
+ },
+ "busy": {
+  "samples": 25,
+  "final": {
+   "state": "playing",
+   "t": 25.6,
+   "wave": 7,
+   "score": 3405,
+   "hp": 3,
+   "lock": 44.4,
+   "peak": 76,
+   "enemies": 4,
+   "kills": 22,
+   "dodged": 2,
+   "damage": 0,
+   "samples": 1008,
+   "dashes": 14
+  },
+  "mean_lock": 41.1,
+  "max_lock": 74.8,
+  "min_lock": 12.6,
+  "fps": {
+   "frames": 1026,
+   "seconds": 25.6,
+   "fps": 40.1,
+   "worstMs": 61.9
+  }
+ },
+ "errors": []
+}
